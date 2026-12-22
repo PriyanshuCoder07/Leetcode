@@ -7,19 +7,26 @@ class Solution {
             
         }
         if(mp.size()<=k) return 0;
-        
-        List<Map.Entry<Character, Integer>> list =
-                new ArrayList<>(mp.entrySet());
+        int del=Math.abs(mp.size()-k);
+        // int min=Integer.MAX_VALUE;
+        int ans=0;
+      
+        while(del!=0){
+            int min=Integer.MAX_VALUE;
+            char minch=' ';
+            for(char ch:mp.keySet()){
+                if(mp.get(ch)<min){
+                    min=mp.get(ch);
+                    minch=ch;
+                }
+            }
 
-        list.sort((a, b) -> b.getValue() - a.getValue()); // descending
-
-        int sum = 0;
-
-        for (int i = k; i < list.size(); i++) {   // start at index k (0‑based)
-            sum += list.get(i).getValue();        // get the value directly
+            ans+=min;
+            mp.remove(minch);
+            del--;
+          
         }
-
-        return sum;
-
+        return ans;
+        
     }
 }
